@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="style.css"/>
+  
+    <title>Canteen</title>
+  <style>
+    :root {
+  --primary-color: darkblue;
+  --primary-color-dark:darkblue;
+  --text-dark: #2e2e2e;
+  --text-light: #595959;
+  --extra-light: #f3f4f6;
+  --white: #ffffff;
+  --max-width: 1200px;
+}
+.menu__card img {
+  width: 100%; /* Ensures images take up the full width of their container */
+  height: 210px; /* Set a fixed height for uniformity */
+  object-fit: cover; /* Ensures the image scales and crops to fit the container */
+ 
+}
+
+.menu__card {
+  max-width: 350px; /* Optional: Define a maximum width for each card */
+  margin: auto; /* Centers the card */
+}
+  </style>
+  </head>
+  <body>
+   
+  
+    <header>
+      <nav>
+        <div class="nav__header">
+          <div class="nav__logo">
+            <a href="" class="logo">
+              <span>Canteen</span>
+            </a>
+          </div>
+          <div class="nav__menu__btn" id="menu-btn">
+            <i class="ri-menu-line"></i>
+          </div>
+        </div>
+        <ul class="nav__links" id="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="menu.php">Menu</a></li>
+          <li><a href="contact.php">Contact</a></li>
+          <li>
+            <a href="cart.php"><span><i class="ri-shopping-cart-line"></i></span></a></li>
+           <li> <button class="btn">
+              <span><i class="ri-login-box-line"></i></span>
+              Login
+            </button>
+          </li>
+        </ul>
+        <div class="nav__btns">
+         <a href="sign.php"><button class="btn">
+            <span><i class="ri-login-box-line"></i></span>
+            Login
+          </button></a> 
+
+</li>
+        </div>
+      </nav>
+      <div class="section__container header__container" id="home">
+        <div class="header__image">
+          <img src="photos/about.jpg" alt="header" />
+        </div>
+        <div class="header__content">
+          <h1>Fresh Food Served Right on College</h1>
+          <p class="section__description">
+            Enjoy a variety of delicious meals and snacks prepared for students and staff in our cozy canteen.
+          </p>
+          <div class="header__btns">
+            <a href="#"><button class="btn">Get Started</button></a>
+            
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section__container service__container" id="service">
+      <p class="section__subheader">WHAT WE OFFER</p>
+      <h2 class="section__header">Quick and Tasty Meals</h2>
+      <div class="service__grid">
+        <div class="service__card">
+      
+          <h4>Variety of Options</h4>
+          <p>From snacks to full meals, we cater to all tastes</p>
+        </div>
+        <div class="service__card">
+          
+          <h4>Quick Service</h4>
+          <p>Grab your meal in minutes during breaktimes.</p>
+        </div>
+        <div class="service__card">
+         
+          <h4>Fresh Ingredients</h4>
+          <p>We prioritize fresh and healthy ingredients for every dish.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <footer>
+      <div class="section__container footer__container">
+        <div class="footer__col">
+          <div class="footer__logo">
+            <a href="#" class="logo">
+           
+              <span>Canteen</span>
+            </a>
+          </div>
+          
+          <ul class="footer__socials">
+            <li>
+              <a href="https://www.instagram.com/prime__college/?hl=en"><i class="ri-instagram-fill"></i></a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/primecollegenp"><i class="ri-facebook-fill"></i></a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@prime_college"><i class="ri-tiktok-fill"></i></a>
+            </li>
+            
+
+           
+          </ul>
+          <br><h3 class="small-title">Service Hour</h3>
+           <span style="font-size:80%">08:00 AM to 4:00 PM (NST)</span>
+        </div>
+        <div class="footer__col">
+          <h4>About</h4>
+          <ul class="footer__links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Menu</a></li>
+            
+            
+          </ul>
+        </div>
+        
+        <div class="footer__col">
+          <h4>Support</h4>
+          <ul class="footer__links">
+            <li><a href="#">Account</a></li>
+            <li><a href="">Feedback</a></li>
+            <li><a href="contact.php">Contact Us</a></li>
+          </ul>
+          
+        </div>
+      </div>
+      <div class="footer__bar">
+        Copyright © 2025 Canteen. All rights reserved.
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+  
+  </body>
+</html>
