@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <?php 
 unset($_SESSION['cart_updated']);
-} ?>
+ ?>
     <script>
         // Add quantity control functionality
         document.querySelectorAll('.quantity-controls').forEach(controls => {
