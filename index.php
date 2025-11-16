@@ -1,5 +1,5 @@
 <?php
-include 'dbCon.php';
+include 'adminpanel/dbCon.php';
 session_start();
 
 // Initialize cart if not exists
