@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: food
+    env: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DB_HOST
+        fromDatabase: food
+      - key: DB_USER
+        fromDatabase: food
+      - key: DB_PASS
+        fromDatabase: food
+      - key: DB_NAME
+        fromDatabase: food
+      - key: DB_PORT
+        value: "3306"
+
+databases:
+  - name: food
+    plan: free

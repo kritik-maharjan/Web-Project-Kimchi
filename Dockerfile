@@ -1,16 +1,15 @@
-FROM php:8.1-apache
+FROM php:8.2-apache
 
-# Install MySQL extensions and necessary tools
+# Install mysqli + pdo_mysql
 RUN docker-php-ext-install mysqli pdo pdo_mysql
 
-# Install MySQL client (optional, for debugging)
-RUN apt-get update && apt-get install -y default-mysql-client
+# Enable Apache rewrite
+RUN a2enmod rewrite
 
-# Copy your application files
+# Copy project files into container
 COPY . /var/www/html/
 
-# Set proper permissions
+# Permissions (important for uploads)
 RUN chown -R www-data:www-data /var/www/html
 
-# Expose port
 EXPOSE 80

@@ -1,13 +1,13 @@
 <?php
-// Use environment variables with fallbacks
-$host = getenv('DB_HOST') ?: 'localhost';
-$username = getenv('DB_USERNAME') ?: 'root';
-$password = getenv('DB_PASSWORD') ?: '';
-$dbname = getenv('DB_NAME') ?: 'food';
+$host = getenv("DB_HOST");
+$user = getenv("DB_USER");
+$pass = getenv("DB_PASS");
+$db   = getenv("DB_NAME");
+$port = getenv("DB_PORT");
 
-$conn = mysqli_connect($host, $username, $password, $dbname);
+$con = mysqli_connect($host, $user, $pass, $db, $port);
 
-if (!$conn) {
-    die("MySQL connection failed: " . mysqli_connect_error());
+if (!$con) {
+    die("Database connection failed: " . mysqli_connect_error());
 }
 ?>
