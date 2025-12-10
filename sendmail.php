@@ -15,8 +15,12 @@ function sendMail($toEmail, $subject, $body) {
         $mail->isSMTP();
         $mail->Host = 'smtp.gmail.com';  
         $mail->SMTPAuth = true;
-        $mail->Username = 'sujataaa233@gmail.com'; // Your email
-        $mail->Password = 'moyqviduujkhymxl';         // Your email password or app password
+        // $mail->Username = 'sujataaa233@gmail.com'; // Your email
+        // $mail->Password = 'moyqviduujkhymxl';     
+        //     // Your email password or app password
+        $mail->Username = getenv("SMTP_USER");
+$mail->Password = getenv("SMTP_PASS");
+
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port = 587;
         
@@ -42,3 +46,4 @@ function sendMail($toEmail, $subject, $body) {
     }
 }
 ?>
+
