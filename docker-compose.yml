@@ -1,30 +1,42 @@
-version: '3.8'
+FROM php:8.2-apache
 
-services:
-  web:
-    build: .
-    ports:
-      - "80:80"
-    depends_on:
-      - db
-    environment:
-      DB_HOST: db
-      DB_USERNAME: user
-      DB_PASSWORD: password
-      DB_NAME: food
-    volumes:
-      - .:/var/www/html
+# Install PostgreSQL and other dependencies
+RUN apt-get update && apt-get install -y \
+    libpng-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    libonig-dev \
+    libxml2-dev \
+    libzip-dev \
+    libpq-dev \
+    postgresql-client \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j$(nproc) \
+    gd \
+    mbstring \
+    pdo \
+    pdo_pgsql \
+    pgsql \
+    xml \
+    zip \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 
-  db:
-    image: mysql:8.0
-    environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: food
-      MYSQL_USER: user
-      MYSQL_PASSWORD: password
-    volumes:
-      - db_data:/var/lib/mysql
-      - ./food.sql:/docker-entrypoint-initdb.d/food.sql
+# Enable Apache modules
+RUN a2enmod rewrite
 
-volumes:
-  db_data:
+# Copy application files
+COPY . /var/www/html/
+
+# Set proper permissions
+RUN chown -R www-data:www-data /var/www/html && \
+    chmod -R 755 /var/www/html
+
+# Use Render's PORT
+ENV APACHE_RUN_PORT=${PORT}
+RUN echo "Listen ${PORT}" > /etc/apache2/ports.conf
+RUN sed -i "s/:80/:${PORT}/g" /etc/apache2/sites-available/*.conf
+
+EXPOSE 8080
+
+CMD ["apache2-foreground"]
