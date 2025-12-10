@@ -3,34 +3,72 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-// Get environment variables
-$host = getenv("DB_HOST") ?: $_ENV["DB_HOST"] ?? 'localhost';
-$user = getenv("DB_USER") ?: $_ENV["DB_USER"] ?? 'renderuser_9x8a';
-$pass = getenv("DB_PASS") ?: $_ENV["DB_PASS"] ?? '';
-$db   = getenv("DB_NAME") ?: $_ENV["DB_NAME"] ?? 'food_cgg6';
-$port = getenv("DB_PORT") ?: $_ENV["DB_PORT"] ?? 5432;
+// Get environment variables for PostgreSQL
+$host = getenv('DB_HOST') ?: $_ENV['DB_HOST'] ?? 'localhost';
+$user = getenv('DB_USER') ?: $_ENV['DB_USER'] ?? 'postgres';
+$pass = getenv('DB_PASS') ?: $_ENV['DB_PASS'] ?? '';
+$dbname = getenv('DB_NAME') ?: $_ENV['DB_NAME'] ?? 'kimchikart';
+$port = getenv('DB_PORT') ?: $_ENV['DB_PORT'] ?? 5432;
 
-// PostgreSQL connection string
-$dsn = "pgsql:host=$host;port=$port;dbname=$db;";
-
+// Try PostgreSQL PDO connection first
 try {
-    // Create PDO connection
-    $con = new PDO($dsn, $user, $pass, [
+    $dsn = "pgsql:host=$host;port=$port;dbname=$dbname";
+    $conn = new PDO($dsn, $user, $pass, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES => false,
     ]);
     
-    error_log("PostgreSQL connected successfully!");
+    // For backward compatibility, create a mysqli-style global variable
+    $GLOBALS['mysqli_conn'] = $conn;
     
 } catch (PDOException $e) {
-    error_log("PostgreSQL connection error: " . $e->getMessage());
-    die("Database connection failed: " . $e->getMessage());
+    die("PostgreSQL Connection Error: " . $e->getMessage());
 }
 
-// For backward compatibility with mysqli functions
-function getDBConnection() {
-    global $con;
-    return $con;
+// Helper function for mysqli compatibility
+function mysqli_query($conn, $sql) {
+    if ($conn instanceof PDO) {
+        return $conn->query($sql);
+    }
+    return false;
+}
+
+function mysqli_fetch_assoc($result) {
+    if ($result instanceof PDOStatement) {
+        return $result->fetch(PDO::FETCH_ASSOC);
+    }
+    return false;
+}
+
+function mysqli_num_rows($result) {
+    if ($result instanceof PDOStatement) {
+        return $result->rowCount();
+    }
+    return 0;
+}
+
+function mysqli_prepare($conn, $sql) {
+    if ($conn instanceof PDO) {
+        return $conn->prepare($sql);
+    }
+    return false;
+}
+
+function mysqli_stmt_execute($stmt) {
+    if ($stmt instanceof PDOStatement) {
+        return $stmt->execute();
+    }
+    return false;
+}
+
+function mysqli_stmt_get_result($stmt) {
+    return $stmt; // In PDO, the statement itself is the result
+}
+
+function mysqli_real_escape_string($conn, $string) {
+    if ($conn instanceof PDO) {
+        return $conn->quote($string);
+    }
+    return addslashes($string);
 }
 ?>
