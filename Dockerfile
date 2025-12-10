@@ -3,30 +3,32 @@ FROM php:8.2-apache
 # Install MySQL extensions
 RUN docker-php-ext-install mysqli pdo pdo_mysql
 
-# Install additional useful extensions
+# Install additional extensions if needed
 RUN apt-get update && apt-get install -y \
     libpng-dev \
     libjpeg-dev \
     libfreetype6-dev \
     libzip-dev \
+    zip \
+    unzip \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install gd zip \
+    && docker-php-ext-install -j$(nproc) gd zip \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Enable Apache modules
+# Enable Apache rewrite
 RUN a2enmod rewrite
 
-# Copy application files
+# Copy project files
 COPY . /var/www/html/
 
-# Set proper permissions
-RUN chown -R www-data:www-data /var/www/html && \
-    chmod -R 755 /var/www/html
+# Set permissions
+RUN chown -R www-data:www-data /var/www/html
 
-# Use Render's PORT environment variable
-RUN echo 'Listen ${PORT}' > /etc/apache2/ports.conf
-RUN sed -i 's/80/${PORT}/g' /etc/apache2/sites-available/*.conf
+# Use Render's PORT
+ENV APACHE_RUN_PORT=${PORT}
+RUN echo "Listen ${PORT}" > /etc/apache2/ports.conf
+RUN sed -i "s/:80/:${PORT}/g" /etc/apache2/sites-available/*.conf
 
 EXPOSE 8080
 
