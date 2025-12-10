@@ -1,35 +1,26 @@
 FROM php:8.2-apache
 
-# Install MySQL extensions
 RUN docker-php-ext-install mysqli pdo pdo_mysql
 
-# Install additional extensions if needed
 RUN apt-get update && apt-get install -y \
-    libpng-dev \
-    libjpeg-dev \
-    libfreetype6-dev \
-    libzip-dev \
-    zip \
-    unzip \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) gd zip \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    libpng-dev libjpeg-dev libfreetype6-dev libzip-dev zip unzip \
+ && docker-php-ext-configure gd --with-freetype --with-jpeg \
+ && docker-php-ext-install -j$(nproc) gd zip
 
-# Enable Apache rewrite
 RUN a2enmod rewrite
 
-# Copy project files
 COPY . /var/www/html/
 
-# Set permissions
 RUN chown -R www-data:www-data /var/www/html
 
-# Use Render's PORT
-ENV APACHE_RUN_PORT=${PORT}
-RUN echo "Listen ${PORT}" > /etc/apache2/ports.conf
-RUN sed -i "s/:80/:${PORT}/g" /etc/apache2/sites-available/*.conf
+# Render injects PORT variable
+ENV APACHE_RUN_USER=www-data
+ENV APACHE_RUN_GROUP=www-data
+ENV APACHE_LOG_DIR=/var/log/apache2
 
-EXPOSE 8080
+# Dynamically configure Apache for Render's port
+RUN sed -i "s/80/${PORT}/g" /etc/apache2/sites-available/000-default.conf
+EXPOSE 10000
 
 CMD ["apache2-foreground"]
+
