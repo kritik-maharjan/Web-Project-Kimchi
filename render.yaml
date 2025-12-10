@@ -1,32 +1,21 @@
 services:
   - type: web
     name: kimchikart
-    runtime: docker
+    env: docker
+    plan: free
+    region: singapore
     dockerfilePath: ./Dockerfile
     envVars:
       - key: DB_HOST
-        fromDatabase:
-          name: kimchikart_db
-          property: host
+        value: <your-render-mysql-host>
       - key: DB_USER
-        fromDatabase:
-          name: kimchikart_db
-          property: user
-      - key: DB_PASS
-        fromDatabase:
-          name: kimchikart_db
-          property: password
+        value: <your-db-user>
+      - key: DB_PASSWORD
+        value: <your-db-password>
       - key: DB_NAME
-        fromDatabase:
-          name: kimchikart_db
-          property: database
-      - key: DB_PORT
-        value: 3306
-    healthCheckPath: /
-    autoDeploy: true
+        value: food
+      - key: SMTP_USER
+        value: your_gmail_here
+      - key: SMTP_PASS
+        value: gmail_app_password
 
-databases:
-  - name: kimchikart_db
-    databaseName: kimchikart
-    user: kimchikart_user
-    plan: free
