@@ -1,22 +1,28 @@
 services:
   - type: web
-    name: food
-    env: docker
-    plan: free
-    region: singapore
+    name: php-food-app
+    runtime: docker
     dockerfilePath: ./Dockerfile
     envVars:
       - key: DB_HOST
-        fromDatabase: food
+        fromDatabase:
+          name: food_db
+          property: host
       - key: DB_USER
-        fromDatabase: food
+        fromDatabase:
+          name: food_db
+          property: user
       - key: DB_PASS
-        fromDatabase: food
+        fromDatabase:
+          name: food_db
+          property: password
       - key: DB_NAME
-        fromDatabase: food
+        fromDatabase:
+          name: food_db
+          property: database
       - key: DB_PORT
-        value: "3306"
-
-databases:
-  - name: food
-    plan: free
+        fromDatabase:
+          name: food_db
+          property: port
+    healthCheckPath: /
+    autoDeploy: true
