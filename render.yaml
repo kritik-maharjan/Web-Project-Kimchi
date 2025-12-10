@@ -1,28 +1,24 @@
 services:
   - type: web
-    name: php-food-app
+    name: kimchikart
     runtime: docker
     dockerfilePath: ./Dockerfile
     envVars:
       - key: DB_HOST
-        fromDatabase:
-          name: food_db
-          property: host
+        value: your-mysql-host-from-render
       - key: DB_USER
-        fromDatabase:
-          name: food_db
-          property: user
+        value: your-mysql-username
       - key: DB_PASS
-        fromDatabase:
-          name: food_db
-          property: password
+        value: your-mysql-password
       - key: DB_NAME
-        fromDatabase:
-          name: food_db
-          property: database
+        value: your-database-name
       - key: DB_PORT
-        fromDatabase:
-          name: food_db
-          property: port
+        value: 3306
     healthCheckPath: /
     autoDeploy: true
+
+databases:
+  - name: kimchikart-db
+    databaseName: kimchikart
+    plan: free
+    ipAllowList: []
