@@ -5,20 +5,28 @@ services:
     dockerfilePath: ./Dockerfile
     envVars:
       - key: DB_HOST
-        value: your-mysql-host-from-render
+        fromDatabase:
+          name: kimchikart_db
+          property: host
       - key: DB_USER
-        value: your-mysql-username
+        fromDatabase:
+          name: kimchikart_db
+          property: user
       - key: DB_PASS
-        value: your-mysql-password
+        fromDatabase:
+          name: kimchikart_db
+          property: password
       - key: DB_NAME
-        value: your-database-name
+        fromDatabase:
+          name: kimchikart_db
+          property: database
       - key: DB_PORT
         value: 3306
     healthCheckPath: /
     autoDeploy: true
 
 databases:
-  - name: kimchikart-db
+  - name: kimchikart_db
     databaseName: kimchikart
+    user: kimchikart_user
     plan: free
-    ipAllowList: []
