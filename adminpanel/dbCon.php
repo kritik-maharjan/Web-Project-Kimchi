@@ -1,13 +1,16 @@
 <?php
-$host = getenv("DB_HOST");
-$user = getenv("DB_USER");
-$pass = getenv("DB_PASS");
-$db   = getenv("DB_NAME");
-$port = getenv("DB_PORT");
+$servername = "localhost"; 
+$username = "root"; 
+$password = ""; 
+$dbname = "food"; 
 
-$con = mysqli_connect($host, $user, $pass, $db, $port);
 
-if (!$con) {
-    die("Database connection failed: " . mysqli_connect_error());
+$conn = mysqli_connect($servername, $username, $password, $dbname);
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
 }
 ?>
+
+
+
+
