@@ -5,7 +5,7 @@ session_start();
 $host = "localhost";
 $user = "root";
 $password = "";
-$dbname = "project";
+$dbname = "food";
 
 $conn = new mysqli($host, $user, $password, $dbname);
 

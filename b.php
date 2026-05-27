@@ -6,7 +6,7 @@ include 'header.php'; // Include header
 $host = "localhost";
 $user = "root";
 $password = "";
-$database = "project"; // Change to your database name
+$database = "food"; // Change to your database name
 $conn = new mysqli($host, $user, $password, $database);
 
 if ($conn->connect_error) {

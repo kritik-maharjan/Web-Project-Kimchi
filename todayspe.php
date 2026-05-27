@@ -13,6 +13,7 @@ $sql = "SELECT m.name, m.category, m.price, m.img_url
         FROM daily_specials d 
         JOIN menu_items m ON d.menu_item_id = m.id 
         WHERE d.day_of_week = DAYNAME(CURDATE())";
+    
 $result = $conn->query($sql);
 
 if ($result->num_rows > 0) {

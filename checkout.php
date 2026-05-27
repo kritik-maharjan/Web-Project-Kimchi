@@ -185,7 +185,7 @@ if ($paymentMethod === 'khalti') {
 
                         // Send confirmation email
                         require 'sendmail.php';
-                        $subject = "Order Confirmation - Canteen";
+                        $subject = "Order Confirmation - Kimchikart";
                         $body = "
                             <h2>Dear $name,</h2>
                             <p>Thank you for placing an order with our canteen.</p>
@@ -198,7 +198,7 @@ if ($paymentMethod === 'khalti') {
                             <p><strong>Delivery Address:</strong> $address</p>
                             <p>We will notify you when your order status is updated.</p>
                             <p>Thank you!</p>
-                            <p><strong>Canteen Team</strong></p>
+                            <p><strong>Kimchikart Team</strong></p>
                         ";
 
                         sendMail($email, $subject, $body);

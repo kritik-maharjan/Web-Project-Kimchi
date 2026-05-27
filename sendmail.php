@@ -15,20 +15,16 @@ function sendMail($toEmail, $subject, $body) {
         $mail->isSMTP();
         $mail->Host = 'smtp.gmail.com';  
         $mail->SMTPAuth = true;
-        // $mail->Username = 'sujataaa233@gmail.com'; // Your email
-        // $mail->Password = 'moyqviduujkhymxl';     
-        //     // Your email password or app password
-        $mail->Username = getenv("SMTP_USER");
-$mail->Password = getenv("SMTP_PASS");
-
+        
+        // Your new updated Gmail credentials
+        $mail->Username = 'siwanishahi62@gmail.com'; 
+        $mail->Password = 'llhjityenngofreh'; // Your new 16-character App Password
+        
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port = 587;
         
-        // Optional: Enable verbose debug output for troubleshooting (set to 0 in production)
-        // $mail->SMTPDebug = 2;
-
         // Sender & recipient settings
-        $mail->setFrom('admin12@gmail.com', 'Canteen');
+        $mail->setFrom('siwanishahi62@gmail.com', 'Kimchikart');
         $mail->addAddress($toEmail);
 
         // Email content
@@ -46,4 +42,3 @@ $mail->Password = getenv("SMTP_PASS");
     }
 }
 ?>
-
